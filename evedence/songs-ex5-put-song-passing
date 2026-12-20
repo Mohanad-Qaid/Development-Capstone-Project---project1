@@ -1,0 +1,11 @@
+PS D:\Maual'courses\python\Back-end Application Development Capstone Project> curl.exe --% -i -X PUT http://localhost:5000/song/1 -H "Content-Type: application/json" -d "{\"lyrics\":\"yay hey yay yay\",\"title\":\"yay song\"}"
+HTTP/1.1 202 ACCEPTED
+Server: Werkzeug/3.1.9 Python/3.12.5
+Date: Sun, 20 Dec 2026 22:43:06 GMT
+Content-Type: application/json
+Content-Length: 46
+Connection: close
+
+{
+  "message": "song with id 1 was updated"
+}*

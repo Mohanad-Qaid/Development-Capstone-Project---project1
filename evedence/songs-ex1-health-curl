@@ -1,0 +1,12 @@
+PS D:\Maual'courses\python\Back-end Application Development Capstone Project\thirdtry_songs> curl.exe -i -X GET localhost:5000/health
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.5
+Date: Sun, 20 Dec 2026 14:28:44 GMT
+Content-Type: application/json
+Content-Length: 21
+Connection: close
+
+{
+  "status": "ok"
+}
+

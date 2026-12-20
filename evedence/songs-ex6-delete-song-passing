@@ -1,0 +1,6 @@
+PS D:\Maual'courses\python\Back-end Application Development Capstone Project> curl.exe -i -X DELETE "http://localhost:5000/song/14" -H "Content-Type: application/json" -w "\n"
+HTTP/1.1 204 NO CONTENT
+Server: Werkzeug/3.1.9 Python/3.12.5
+Date: Sun, 20 Dec 2026 22:56:00 GMT
+Content-Type: text/html; charset=utf-8
+Connection: close
