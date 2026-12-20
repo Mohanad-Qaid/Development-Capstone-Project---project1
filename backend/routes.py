@@ -48,6 +48,78 @@ db.songs.insert_many(songs_list)
 def parse_json(data):
     return json.loads(json_util.dumps(data))
 
-######################################################################
-# INSERT CODE HERE
-######################################################################
+# get health
+@app.route("/health")
+def server_health():
+    return {"status":"ok"}
+
+# songs count
+@app.route("/count")
+def songs_count():
+    return {"count":len(songs_list)},200
+
+
+@app.route("/songs",methods=["GET"])
+def songs():
+    songs=db.songs.find({})
+    return {"songs": parse_json(list(songs))},200
+
+
+@app.route("/song/<string:id>", methods=["GET"])
+def get_song_by_id(id):
+    if not id.strip():
+        return{"messgae":"Id input can not be empty"},400
+    if not id.isdigit():
+        return{"message":"Id has to be a number"},400
+    try:
+        found_song=db.songs.find_one({"id":int(id)})
+        if found_song is None:
+            return {"message":"song with id not found"},404
+        return parse_json( found_song),200
+    except:
+        return{'message':'something went wrong'},500
+
+
+@app.route("/song",methods=["POST"])
+def create_song():
+    asong=request.get_json()
+    if len(asong)<1:
+        return {"message":"update input is missing"},400
+    id=asong.get("id")
+    if id is None or not id.strip():
+        return {"message":"song id is missing"},400
+    try:
+        does_exist=db.songs.find_one({"id":id})
+        if does_exist is None:
+            db.songs.insert_one(asong)
+            return{"message":f"a song with id {id} record was created"},201
+        return {"message":f"song with id {id} already present"},302
+    except:
+        return {"message":"something went wrong"},500
+
+
+@app.route("/song/<string:id>", methods=["PUT"])
+def update_song(id):
+    if not id.strip():
+        return{"messgae":"Id input can not be empty"},400
+    if not id.isdigit():
+        return{"message":"Id has to be a number"},400
+    new_data = request.get_json(silent=True)
+
+    if not isinstance(new_data, dict) or not new_data:
+        return {"message": "update input is missing"}, 400
+    try:
+        found_song=db.songs.find_one({"id":int(id)})
+        if found_song is None:
+            return {"message":"song not found"},404
+        db.songs.update_one({"id":int(id)},{"$set":new_data})
+        return {"message":f"song with id {id} was updated"},202
+    except:
+        return '',500
+
+@app.route("/song/<int:id>",methods=["DELETE"])
+def delete_song(id):
+    count=db.songs.delete_one({"id":id})
+    if count.deleted_count==0:
+        return {"message":"song not found"},404
+    return '',204
